@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Brotos Pizzaria - Pizza artesanal em Congonhas, MG.">
+  <title>Brotos Pizzaria | Congonhas - MG</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --card-hover: #272727;
+      --text: #f5f5f5;
+      --muted: #a7a7a7;
+      --red: #ff4757;
+      --red-dark: #d93646;
+      --gold: #ffc107;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255, 71, 87, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 30px 16px 50px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* PERFIL */
+    .profile {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .profile-image {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff4757, #ff7b87, #ff4757);
+      box-shadow: 0 0 30px rgba(255, 71, 87, 0.25);
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #242424;
+    }
+
+    .profile h1 {
+      font-size: 28px;
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #ddd;
+    }
+
+    .rating .stars {
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .bio {
+      max-width: 500px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    /* BOTÕES */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .link-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 15px 20px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .link-button:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .link-button:active {
+      transform: scale(0.98);
+    }
+
+    .link-button.primary {
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 0 8px 25px rgba(255, 71, 87, 0.25);
+    }
+
+    .link-button.primary:hover {
+      background: var(--red-dark);
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    /* SEÇÕES */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* GALERIA */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .gallery a {
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 13px;
+      background: #292929;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery a:hover img {
+      transform: scale(1.05);
+    }
+
+    /* AVALIAÇÕES */
+    .reviews {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .review p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .google-label {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #777;
+    }
+
+    /* INFORMAÇÕES */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      background: rgba(255, 71, 87, 0.12);
+      color: var(--red);
+      font-size: 18px;
+    }
+
+    .info-content strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .info-content span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* SERVIÇOS */
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .service {
+      background: #292929;
+      color: #ddd;
+      border-radius: 30px;
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+
+    /* RODAPÉ */
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      font-size: 12px;
+    }
+
+    footer span {
+      color: var(--red);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 13px 40px;
+      }
+
+      .profile h1 {
+        font-size: 25px;
+      }
+
+      .profile-image {
+        width: 95px;
+        height: 95px;
+      }
+
+      .link-button {
+        min-height: 55px;
+      }
+
+      .card {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- PERFIL -->
+    <header class="profile">
+
+      <!-- Troque a URL abaixo pela foto/logo da pizzaria -->
+      <div class="profile-image">
+        <img
+          src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=300&q=80"
+          alt="Brotos Pizzaria"
+        >
+      </div>
+
+      <h1>Brotos Pizzaria</h1>
+
+      <div class="rating">
+        <span class="stars">★ 4.9</span>
+        <span>•</span>
+        <span>38 avaliações no Google</span>
+      </div>
+
+      <p class="bio">
+        🍕 A melhor pizza artesanal de Congonhas. Massa leve,
+        muito recheio e sabor inigualável!
+      </p>
+
+    </header>
+
+    <!-- BOTÕES PRINCIPAIS -->
+    <section class="links">
+
+      <a
+        class="link-button primary"
+        href="https://wa.me/5531998463307"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon">💬</span>
+        Pedir pelo WhatsApp
+      </a>
+
+      <a
+        class="link-button"
+        href="https://maps.google.com/?q=R.+Antônio+Maia+Seabra,+371+-+Cristo+Rei,+Congonhas+-+MG"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon">📍</span>
+        Ver localização no Google Maps
+      </a>
+
+      <a
+        class="link-button"
+        href="tel:31998463307"
+      >
+        <span class="icon">📞</span>
+        Ligar agora
+      </a>
+
+    </section>
+
+    <!-- GALERIA -->
+    <section class="section">
+
+      <h2 class="section-title">🍕 Fotos</h2>
+
+      <div class="gallery">
+
+        <a href="#" aria-label="Foto da pizza">
+          <img
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=85"
+            alt="Pizza artesanal"
+            loading="lazy"
+          >
+        </a>
+
+        <a href="#" aria-label="Foto da pizza">
+          <img
+            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85"
+            alt="Pizza artesanal"
+            loading="lazy"
+          >
+        </a>
+
+        <a href="#" aria-label="Foto da pizza">
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85"
+            alt="Pizza"
+            loading="lazy"
+          >
+        </a>
+
+        <a href="#" aria-label="Foto da pizza">
+          <img
+            src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=85"
+            alt="Pizza artesanal"
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="section">
+
+      <h2 class="section-title">⭐ Avaliações</h2>
+
+      <div class="reviews">
+
+        <!-- Substitua pelos textos exatos das avaliações do Google caso queira publicar os depoimentos reais. -->
+        <article class="review">
+          <div class="review-top">
+            <span class="review-name">Cliente do Google</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+
+          <p>
+            Pizza muito recheada, saborosa e com massa leve. Uma ótima opção
+            para quem procura uma pizza artesanal em Congonhas.
+          </p>
+
+          <span class="google-label">Avaliação Google • Depoimento ilustrativo</span>
+        </article>
+
+        <article class="review">
+          <div class="review-top">
+            <span class="review-name">Cliente do Google</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+
+          <p>
+            Atendimento excelente e entrega rápida. A pizza chegou bem
+            preparada e muito saborosa.
+          </p>
+
+          <span class="google-label">Avaliação Google • Depoimento ilustrativo</span>
+        </article>
+
+        <article class="review">
+          <div class="review-top">
+            <span class="review-name">Cliente do Google</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+
+          <p>
+            Muito bom atendimento e pizza caprichada. Recomendo para quem
+            gosta de bastante recheio e sabor.
+          </p>
+
+          <span class="google-label">Avaliação Google • Depoimento ilustrativo</span>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- INFORMAÇÕES -->
+    <section class="section">
+
+      <h2 class="section-title">📋 Informações</h2>
+
+      <div class="card">
+
+        <div class="info-list">
+
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+
+            <div class="info-content">
+              <strong>Endereço</strong>
+              <span>
+                R. Antônio Maia Seabra, 371 - Cristo Rei,<br>
+                Congonhas - MG, 36414-454
+              </span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">🕕</div>
+
+            <div class="info-content">
+              <strong>Horário</strong>
+              <span>Abre às 18:00</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">💰</div>
+
+            <div class="info-content">
+              <strong>Preço</strong>
+              <span>R$ 20 – R$ 80 por pessoa</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">🍕</div>
+
+            <div class="info-content">
+              <strong>Serviços</strong>
+
+              <div class="services">
+                <span class="service">Consumo no local</span>
+                <span class="service">Retirada no local</span>
+                <span class="service">Delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">📱</div>
+
+            <div class="info-content">
+              <strong>WhatsApp / Telefone</strong>
+              <span>(31) 99846-3307</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      Feito com <span>♥</span> para Brotos Pizzaria
+    </footer>
+
+  </main>
+
+</body>
+</html>
